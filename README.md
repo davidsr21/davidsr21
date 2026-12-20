@@ -2,21 +2,13 @@
 
 **EMI/EMC Application Engineer at [Ansys](https://www.ansys.com/)** · Spain
 
-Focused on **Electromagnetic Compatibility (EMC)**, **signal & power integrity (SI/PI)**, **RF/antenna simulation**, and **scripting & automation workflows** for reproducible engineering pipelines.
+Focused on **Electromagnetic Compatibility (EMC)**, **signal & power integrity (SI/PI)**, **RF/antenna simulation**, and **Python automation** for reproducible engineering workflows.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/cispr-emc-banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/cispr-emc-banner-light.svg">
-    <img alt="Semi-Anechoic Chamber and CISPR 32 Radiated Emissions" src="./assets/cispr-emc-banner-dark.svg" width="100%">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/emc-workflow-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/emc-workflow-light.svg">
-    <img alt="EMC Simulation and Automation Workflow" src="./assets/emc-workflow-dark.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/emc-pipeline-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/emc-pipeline-light.svg">
+    <img alt="Automated Python to EM Simulation to EMC, SI/PI, and RF Results Pipeline" src="./assets/emc-pipeline-dark.svg" width="100%">
   </picture>
 </p>
 

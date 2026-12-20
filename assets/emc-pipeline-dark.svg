@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" aria-label="Automated Python to EM Simulation to EMC SI-PI RF Results Pipeline">
+  <title>Automated EMC, SI/PI and RF Simulation Pipeline</title>
+  <desc>Animated engineering workflow showing Python scripting driving a 3 m semi-anechoic chamber simulation and producing passing EMC CISPR 32, open SI/PI eye diagram, and matched RF S11 results.</desc>
+
+  <defs>
+    <clipPath id="sacClip-dark">
+      <rect x="294" y="98" width="240" height="116" rx="7"/>
+    </clipPath>
+    <linearGradient id="barGrad-dark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#3fb950"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    .pulse-dot {
+      animation: livePulse 2.4s ease-in-out infinite;
+    }
+    .cursor {
+      animation: blink 1s step-end infinite;
+    }
+    .code-hl {
+      animation: lineSweep 6s ease-in-out infinite;
+    }
+    .packet-1 {
+      animation: travel 6s linear infinite;
+    }
+    .packet-2 {
+      animation: travel 6s linear infinite;
+      animation-delay: 2s;
+    }
+    .wave {
+      opacity: 0.14;
+      animation: wavePulse 2.2s ease-out infinite;
+    }
+    .w1 { animation-delay: 0.0s; }
+    .w2 { animation-delay: 0.35s; }
+    .w3 { animation-delay: 0.70s; }
+    .w4 { animation-delay: 1.05s; }
+
+    .solve-fill {
+      transform-origin: 296px 230px;
+      animation: solveBar 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .draw {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 0;
+      animation: drawTrace 6s ease-in-out infinite;
+    }
+    .draw-si {
+      animation-delay: 0.25s;
+    }
+    .draw-rf {
+      animation-delay: 0.45s;
+    }
+    .badge-glow {
+      animation: badgePop 6s ease-in-out infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes lineSweep {
+      0%, 4% { transform: translateY(0px); opacity: 0.9; }
+      10%, 16% { transform: translateY(20px); opacity: 0.9; }
+      20%, 26% { transform: translateY(40px); opacity: 0.9; }
+      30%, 38% { transform: translateY(60px); opacity: 0.9; }
+      42%, 52% { transform: translateY(80px); opacity: 0.9; }
+      58%, 96% { transform: translateY(118px); opacity: 0.5; }
+      100% { transform: translateY(0px); opacity: 0.9; }
+    }
+    @keyframes travel {
+      0% { transform: translateX(0px); opacity: 0; }
+      5% { opacity: 1; }
+      24% { opacity: 1; }
+      30% { transform: translateX(22px); opacity: 0; }
+      100% { transform: translateX(22px); opacity: 0; }
+    }
+    @keyframes wavePulse {
+      0% { opacity: 0.85; stroke-width: 1.9; }
+      60% { opacity: 0.22; stroke-width: 1.4; }
+      100% { opacity: 0.08; stroke-width: 1.1; }
+    }
+    @keyframes solveBar {
+      0%, 18% { transform: scaleX(0.08); }
+      52%, 94% { transform: scaleX(1); }
+      100% { transform: scaleX(0.08); }
+    }
+    @keyframes drawTrace {
+      0% { stroke-dashoffset: 0; opacity: 1; }
+      4% { opacity: 0.2; }
+      8% { stroke-dashoffset: 100; opacity: 1; }
+      46% { stroke-dashoffset: 100; }
+      68%, 96% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes badgePop {
+      0%, 62% { opacity: 0.72; }
+      70%, 95% { opacity: 1; }
+      100% { opacity: 0.72; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-dot, .cursor, .code-hl, .packet-1, .packet-2, .wave, .solve-fill, .draw, .badge-glow {
+        animation: none !important;
+      }
+      .wave { opacity: 0.45 !important; }
+      .solve-fill { transform: scaleX(1) !important; }
+      .draw { stroke-dashoffset: 0 !important; }
+      .badge-glow { opacity: 1 !important; }
+    }
+  </style>
+
+  <!-- Outer container -->
+  <rect x="0.5" y="0.5" width="859" height="299" rx="12" fill="#0d1117" stroke="#263041"/>
+
+  <!-- Header -->
+  <circle class="pulse-dot" cx="28" cy="25" r="4" fill="#38bdf8"/>
+  <text class="sans" x="42" y="29" font-size="11.5" font-weight="600" letter-spacing="0.7" fill="#e6edf3">EMC &#183; SI/PI &#183; RF &#8212; AUTOMATED SIMULATION PIPELINE</text>
+
+  <rect x="660" y="14" width="176" height="22" rx="11" fill="#16202e" stroke="#264d6d"/>
+  <text class="mono" x="748" y="28.5" text-anchor="middle" font-size="9.2" font-weight="600" letter-spacing="0.4" fill="#7dd3fc">PYTHON &#8594; SOLVER &#8594; PASS</text>
+
+  <line x1="0.5" y1="46" x2="859.5" y2="46" stroke="#1e2736"/>
+
+  <!-- ========== STAGE 1: PYTHON SCRIPTING ========== -->
+  <rect x="24" y="60" width="228" height="204" rx="10" fill="#131922" stroke="#263041"/>
+  <rect x="24" y="60" width="228" height="3" rx="1.5" fill="#38bdf8"/>
+  <text class="mono" x="38" y="83" font-size="9.5" font-weight="700" letter-spacing="0.7" fill="#38bdf8">01 &#183; PYTHON</text>
+  <circle cx="218" cy="79" r="2.6" fill="#f87171" opacity="0.75"/>
+  <circle cx="227" cy="79" r="2.6" fill="#fbbf24" opacity="0.75"/>
+  <circle cx="236" cy="79" r="2.6" fill="#3fb950" opacity="0.75"/>
+
+  <rect x="36" y="98" width="204" height="154" rx="7" fill="#0f141c" stroke="#263041"/>
+  <!-- Moving active line highlight -->
+  <rect class="code-hl" x="40" y="109" width="196" height="17" rx="3" fill="#1b2838"/>
+
+  <text class="mono" x="48" y="121" font-size="9.8" fill="#79c0ff">import <tspan fill="#c9d1d9">pyaedt</tspan></text>
+  <text class="mono" x="48" y="141" font-size="9.8" fill="#c9d1d9">sim = <tspan fill="#d2a8ff">setup_model</tspan>()</text>
+  <text class="mono" x="48" y="161" font-size="9.8" fill="#c9d1d9">sim.<tspan fill="#d2a8ff">setup_sweep</tspan>()</text>
+  <text class="mono" x="48" y="181" font-size="9.8" fill="#c9d1d9">res = sim.<tspan fill="#d2a8ff">solve</tspan>()</text>
+  <text class="mono" x="48" y="201" font-size="9.8" fill="#d2a8ff">check_limits<tspan fill="#c9d1d9">(res)</tspan></text>
+  <text class="mono" x="48" y="220" font-size="9" fill="#6e7681"># EMC &#183; SI/PI &#183; RF</text>
+  <text class="mono" x="48" y="239" font-size="9.6" font-weight="600" fill="#3fb950">&gt;&gt;&gt; 0 violations</text>
+  <rect class="cursor" x="146" y="230.5" width="5.5" height="10" rx="1" fill="#3fb950"/>
+
+  <!-- ========== CONNECTOR 1 -> 2 ========== -->
+  <line x1="254" y1="162" x2="278" y2="162" stroke="#2d3a4d" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <polyline points="274,158 279,162 274,166" fill="none" stroke="#2d3a4d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="packet-1" cx="255" cy="162" r="3.4" fill="#38bdf8"/>
+
+  <!-- ========== STAGE 2: EM SIMULATION ========== -->
+  <rect x="282" y="60" width="264" height="204" rx="10" fill="#131922" stroke="#263041"/>
+  <rect x="282" y="60" width="264" height="3" rx="1.5" fill="#60a5fa"/>
+  <text class="mono" x="296" y="83" font-size="9.5" font-weight="700" letter-spacing="0.7" fill="#60a5fa">02 &#183; EM SIMULATION</text>
+  <circle class="pulse-dot" cx="468" cy="79.5" r="2.6" fill="#38bdf8"/>
+  <text class="mono" x="475" y="83" font-size="8.2" fill="#6e7681">FULL-WAVE</text>
+
+  
+  <rect x="294" y="98" width="240" height="116" rx="7" fill="#0f141c" stroke="#263041"/>
+  <g clip-path="url(#sacClip-dark)">
+    <polygon points="304.0,98 311.9,108 319.7,98" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="319.7,98 327.6,108 335.4,98" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="335.4,98 343.3,108 351.1,98" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="351.1,98 359.0,108 366.9,98" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="366.9,98 374.7,108 382.6,98" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="382.6,98 390.4,108 398.3,98" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="398.3,98 406.1,108 414.0,98" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="414.0,98 421.9,108 429.7,98" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="429.7,98 437.6,108 445.4,98" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="445.4,98 453.3,108 461.1,98" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="461.1,98 469.0,108 476.9,98" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="476.9,98 484.7,108 492.6,98" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="492.6,98 500.4,108 508.3,98" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="508.3,98 516.1,108 524.0,98" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="294,108.0 303,115.5 294,123.0" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="534,108.0 525,115.5 534,123.0" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="294,123.0 303,130.5 294,138.0" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="534,123.0 525,130.5 534,138.0" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="294,138.0 303,145.5 294,153.0" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="534,138.0 525,145.5 534,153.0" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="294,153.0 303,160.5 294,168.0" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="534,153.0 525,160.5 534,168.0" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="294,168.0 303,175.5 294,183.0" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="534,168.0 525,175.5 534,183.0" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="294,183.0 303,190.5 294,198.0" fill="#1f2937" stroke="#334155" stroke-width="0.5"/><polygon points="534,183.0 525,190.5 534,198.0" fill="#1f2937" stroke="#334155" stroke-width="0.5"/>
+    <rect x="294" y="198" width="240" height="16" fill="#18212d"/>
+    <line x1="294" y1="198" x2="534" y2="198" stroke="#475569" stroke-width="1.3"/>
+    <path class="wave w1" d="M 387.8,156.4 A 22,22 0 0,1 387.8,175.6" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round"/><path class="wave w2" d="M 405.7,147.6 A 42,42 0 0,1 405.7,184.4" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round"/><path class="wave w3" d="M 423.7,138.8 A 62,62 0 0,1 423.7,193.2" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round"/><path class="wave w4" d="M 441.7,130.1 A 82,82 0 0,1 441.7,201.9" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- Test table & turntable -->
+    <rect x="331" y="193" width="40" height="5" rx="1" fill="#cbd5e1" opacity="0.45"/>
+    <rect x="335" y="178" width="32" height="3.2" rx="1" fill="#cbd5e1" opacity="0.65"/>
+    <line x1="339" y1="181" x2="339" y2="193" stroke="#cbd5e1" stroke-width="1.1" opacity="0.5"/>
+    <line x1="363" y1="181" x2="363" y2="193" stroke="#cbd5e1" stroke-width="1.1" opacity="0.5"/>
+    <!-- EUT -->
+    <rect x="337" y="155" width="28" height="22" rx="2.5" fill="#142438" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="351" y="169" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700" fill="#e6edf3">EUT</text>
+    <!-- Receiving antenna -->
+    <line x1="492" y1="198" x2="492" y2="128" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round"/><rect x="486" y="194" width="12" height="4" rx="1" fill="#cbd5e1" opacity="0.8"/><line x1="464" y1="166" x2="495" y2="166" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/><line x1="468" y1="161" x2="468" y2="171" stroke="#cbd5e1" stroke-width="1.3" stroke-linecap="round"/><line x1="474" y1="158" x2="474" y2="174" stroke="#cbd5e1" stroke-width="1.3" stroke-linecap="round"/><line x1="480" y1="154.5" x2="480" y2="177.5" stroke="#cbd5e1" stroke-width="1.3" stroke-linecap="round"/><line x1="486" y1="151" x2="486" y2="181" stroke="#cbd5e1" stroke-width="1.3" stroke-linecap="round"/>
+    <!-- 3 m label on ground plane -->
+    <line x1="354" y1="206" x2="489" y2="206" stroke="#6e7681" stroke-width="0.9"/>
+    <polyline points="358,203.8 353,206 358,208.2" fill="none" stroke="#6e7681" stroke-width="0.9"/>
+    <polyline points="485,203.8 490,206 485,208.2" fill="none" stroke="#6e7681" stroke-width="0.9"/>
+    <rect x="409" y="200" width="24" height="11" rx="2" fill="#18212d"/>
+    <text x="421" y="208.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.6" font-weight="600" fill="#8b949e">3 m</text>
+    <!-- Chamber micro tag -->
+    <text x="306" y="119" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.3" font-weight="600" letter-spacing="0.4" fill="#6e7681">3 m SAC</text>
+  </g>
+
+  <!-- Progress bar -->
+  <rect x="296" y="226" width="236" height="7" rx="3.5" fill="#1c2533"/>
+  <rect class="solve-fill" x="296" y="226" width="236" height="7" rx="3.5" fill="url(#barGrad-dark)"/>
+  <text class="mono" x="296" y="249" font-size="8.5" fill="#6e7681">Ansys HFSS / SIwave</text>
+  <text class="mono badge-glow" x="532" y="249" text-anchor="end" font-size="8.5" font-weight="700" fill="#3fb950">CONVERGED</text>
+
+  <!-- ========== CONNECTOR 2 -> 3 ========== -->
+  <line x1="548" y1="162" x2="572" y2="162" stroke="#2d3a4d" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <polyline points="568,158 573,162 568,166" fill="none" stroke="#2d3a4d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="packet-2" cx="549" cy="162" r="3.4" fill="#3fb950"/>
+
+  <!-- ========== STAGE 3: RESULTS ========== -->
+  <rect x="576" y="60" width="260" height="204" rx="10" fill="#131922" stroke="#263041"/>
+  <rect x="576" y="60" width="260" height="3" rx="1.5" fill="#3fb950"/>
+  <text class="mono" x="590" y="83" font-size="9.5" font-weight="700" letter-spacing="0.7" fill="#3fb950">03 &#183; RESULTS</text>
+  <text class="mono badge-glow" x="822" y="83" text-anchor="end" font-size="8.2" font-weight="700" fill="#3fb950">ALL PASS</text>
+
+  <!-- Mini Card 1: EMC / CISPR 32 -->
+  <rect x="588" y="98" width="236" height="48" rx="7" fill="#0f141c" stroke="#263041"/>
+  <text class="mono" x="598" y="113" font-size="8.6" font-weight="600" fill="#e6edf3">EMC &#183; CISPR 32</text>
+  <g class="badge-glow">
+    <rect x="772" y="103" width="42" height="14" rx="7" fill="#0d2818" stroke="#238636" stroke-width="0.8"/>
+    <text class="mono" x="793" y="112.8" text-anchor="middle" font-size="7.4" font-weight="700" fill="#3fb950">PASS</text>
+  </g>
+  <path d="M 598,125 L 706,125 L 706,121 L 812,121" fill="none" stroke="#f87171" stroke-width="1" stroke-dasharray="3.5 2.5" opacity="0.85"/>
+  <path class="draw" pathLength="100" d="M 598,138 L 610,136 L 620,137 L 628,130 L 636,136 L 648,135 L 656,127 L 664,134 L 674,136 L 684,129 L 692,135 L 705,133 L 715,136 L 726,126 L 735,134 L 748,136 L 760,129 L 770,135 L 784,137 L 796,132 L 812,137" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Mini Card 2: SI / PI Eye Diagram -->
+  <rect x="588" y="154" width="236" height="48" rx="7" fill="#0f141c" stroke="#263041"/>
+  <text class="mono" x="598" y="169" font-size="8.6" font-weight="600" fill="#e6edf3">SI / PI &#183; EYE</text>
+  <g class="badge-glow">
+    <rect x="772" y="159" width="42" height="14" rx="7" fill="#0d2818" stroke="#238636" stroke-width="0.8"/>
+    <text class="mono" x="793" y="168.8" text-anchor="middle" font-size="7.4" font-weight="700" fill="#3fb950">OPEN</text>
+  </g>
+  <line x1="598" y1="187" x2="812" y2="187" stroke="#1d2633" stroke-width="0.8"/>
+  <path class="draw draw-si" pathLength="100" d="M 604,196 C 626,196 636,178 656,178 C 676,178 686,196 706,196 C 726,196 736,178 756,178 C 776,178 786,196 806,196" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round"/>
+  <path class="draw draw-si" pathLength="100" d="M 604,178 C 626,178 636,196 656,196 C 676,196 686,178 706,178 C 726,178 736,196 756,196 C 776,196 786,178 806,178" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+  <!-- Small center eye mask diamond -->
+  <polygon points="656,183 662,187 656,191 650,187" fill="#3fb950" opacity="0.28" stroke="#3fb950" stroke-width="0.7"/>
+  <polygon points="756,183 762,187 756,191 750,187" fill="#3fb950" opacity="0.28" stroke="#3fb950" stroke-width="0.7"/>
+
+  <!-- Mini Card 3: RF S11 Return Loss -->
+  <rect x="588" y="210" width="236" height="48" rx="7" fill="#0f141c" stroke="#263041"/>
+  <text class="mono" x="598" y="225" font-size="8.6" font-weight="600" fill="#e6edf3">RF &#183; S11</text>
+  <g class="badge-glow">
+    <rect x="758" y="215" width="56" height="14" rx="7" fill="#0d2818" stroke="#238636" stroke-width="0.8"/>
+    <text class="mono" x="786" y="224.8" text-anchor="middle" font-size="7.2" font-weight="700" fill="#3fb950">MATCHED</text>
+  </g>
+  <line x1="598" y1="240" x2="812" y2="240" stroke="#f87171" stroke-width="0.9" stroke-dasharray="3.5 2.5" opacity="0.8"/>
+  <path class="draw draw-rf" pathLength="100" d="M 598,233 L 642,233 C 668,233 684,234 694,242 C 700,247 704,253 708,253 C 712,253 716,247 722,242 C 732,234 748,233 774,233 L 812,233" fill="none" stroke="#a78bfa" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Footer -->
+  <text class="mono" x="24" y="285" font-size="9.2" fill="#6e7681">Illustrative automated workflow</text>
+  <text class="mono" x="836" y="285" text-anchor="end" font-size="9.2" fill="#6e7681">PyAEDT &#183; Full-Wave EM &#183; Pre-Compliance</text>
+</svg>
